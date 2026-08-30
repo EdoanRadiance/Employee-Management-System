@@ -1,0 +1,66 @@
+<h2>Employees</h2>
+
+<table border="1" cellpadding="8" cellspacing="0">
+  <thead>
+    <tr>
+      <th>ID</th>
+      <th>Name</th>
+      <th>Email</th>
+      <th>Department</th>
+      <th>Position</th>
+      <th>Salary</th>
+      <th>Hire Date</th>
+      <th>Active</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    @for (employee of employees; track employee.id) {
+      <tr>
+        <td>{{ employee.id }}</td>
+        <td>{{ employee.name }}</td>
+        <td>{{ employee.email }}</td>
+        <td>{{ employee.department }}</td>
+        <td>{{ employee.position }}</td>
+        <td>{{ employee.salary | number:'1.2-2' }}</td>
+        <td>{{ employee.hireDate }}</td>
+        <td>{{ employee.isActive ? 'Yes' : 'No' }}</td>
+        <td>
+          <button (click)="editEmployee(employee)">Edit</button>
+          <button (click)="deleteEmployee(employee.id)">Delete</button>
+        </td>
+      </tr>
+    }
+  </tbody>
+</table>
+
+<h3>Add New Employee</h3>
+<form (ngSubmit)="createEmployee()">
+  <input [(ngModel)]="newEmployee.name" name="newName" placeholder="Name" required />
+  <input [(ngModel)]="newEmployee.email" name="newEmail" placeholder="Email" required />
+  <input [(ngModel)]="newEmployee.department" name="newDepartment" placeholder="Department" required />
+  <input [(ngModel)]="newEmployee.position" name="newPosition" placeholder="Position" required />
+  <input [(ngModel)]="newEmployee.salary" name="newSalary" type="number" placeholder="Salary" required />
+  <input [(ngModel)]="newEmployee.hireDate" name="newHireDate" type="date" required />
+  <label>
+    <input [(ngModel)]="newEmployee.isActive" name="newIsActive" type="checkbox" /> Active
+  </label>
+  <button type="submit">Add</button>
+</form>
+
+@if (selectedEmployee) {
+  <h3>Edit Employee</h3>
+  <form (ngSubmit)="saveEmployee()">
+    <input [(ngModel)]="selectedEmployee.name" name="editName" placeholder="Name" required />
+    <input [(ngModel)]="selectedEmployee.email" name="editEmail" placeholder="Email" required />
+    <input [(ngModel)]="selectedEmployee.department" name="editDepartment" placeholder="Department" required />
+    <input [(ngModel)]="selectedEmployee.position" name="editPosition" placeholder="Position" required />
+    <input [(ngModel)]="selectedEmployee.salary" name="editSalary" type="number" required />
+    <input [(ngModel)]="selectedEmployee.hireDate" name="editHireDate" type="date" required />
+    <label>
+      <input [(ngModel)]="selectedEmployee.isActive" name="editIsActive" type="checkbox" /> Active
+    </label>
+    <button type="submit">Save</button>
+    <button type="button" (click)="cancelEdit()">Cancel</button>
+  </form>
+}
